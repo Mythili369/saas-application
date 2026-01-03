@@ -1,0 +1,61 @@
+// // import { Navigate } from 'react-router-dom';
+// // import { useAuth } from './AuthContext';
+
+// // export default function ProtectedRoute({ children, roles }) {
+// //   const { user, token, loading } = useAuth();
+
+// //   // 🔴 WAIT until auth initializes
+// //   if (loading) return <p>Loading...</p>;
+
+// //   if (!token) {
+// //     return <Navigate to="/login" replace />;
+// //   }
+
+// //   if (roles && (!user || !roles.includes(user.role))) {
+// //     return <Navigate to="/dashboard" replace />;
+// //   }
+
+// //   return children;
+// // }
+// import { Navigate } from 'react-router-dom';
+// import { useAuth } from './AuthContext';
+
+// export default function ProtectedRoute({ children, roles }) {
+//   const { user, token, loading } = useAuth();
+
+//   if (loading) {
+//     return <p style={{ padding: 40 }}>Checking authentication...</p>;
+//   }
+
+//   if (!token) {
+//     return <Navigate to="/login" replace />;
+//   }
+
+//   if (roles && !roles.includes(user?.role)) {
+//     return <Navigate to="/dashboard" replace />;
+//   }
+
+//   return children;
+// }
+import { Navigate } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+
+export default function ProtectedRoute({ children, roles }) {
+  const { user, token, loading } = useAuth();
+
+  if (loading) {
+    return <p style={{ padding: 20 }}>Checking session...</p>;
+  }
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (roles && (!user || !roles.includes(user.role))) {
+  return <Navigate to="/login" replace />;
+}
+
+
+  return children;
+}
+
